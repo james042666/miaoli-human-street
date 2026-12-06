@@ -863,7 +863,14 @@
       new THREE.Vector3(2.1, 0, -23.0)
     ]);
 
-    // 既有昏暗路燈（夜間時僅微弱照明，凸顯夜間轉角黑暗危險）
+    // 既有路燈（忠實還原街景圖：淑女坡口「恭敬路196巷／東海街」路名牌桿頂原有 1 盞單側舊式路燈，外加北側遠端路燈）
+    // 單燈照度有限且被 192 號違停廂型車遮蔽陰影，對側東北／東南角依然昏暗
+    var existingSlopeLamp = buildStreetLight(0.38, false);
+    existingSlopeLamp.group.position.set(-5.15, 0, 2.35);
+    existingSlopeLamp.maxIntensity = 1.05;
+    g.add(existingSlopeLamp.group);
+    this.beforeLights.push(existingSlopeLamp);
+
     var dimLamp = buildStreetLight(0, false);
     dimLamp.group.position.set(-5.2, 0, -14.5);
     g.add(dimLamp.group);
