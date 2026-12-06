@@ -968,41 +968,41 @@
       g.add(topGreen);
     }
 
-    // 恭敬路西側南北段人行道（南段於 z=15.2 截斷，留出 15m 外合法停車彎！）
-    addSidewalkStrip(-3.95, -18.5, 1.6, 25);
-    addSidewalkStrip(-3.95, 10.6, 1.6, 9.2);
-    addSidewalkStrip(-3.95, 25.5, 1.6, 11.0);
-    // 恭敬路東側南北段人行道
-    addSidewalkStrip(3.95, -18.5, 1.6, 25);
-    addSidewalkStrip(3.95, 18.5, 1.6, 25);
-    // 東海街南北側人行道（南側於 x=14.8 截斷留出合法停車彎）
-    addSidewalkStrip(18.5, -3.4, 24, 1.25);
-    addSidewalkStrip(10.4, 3.4, 8.6, 1.25);
-    addSidewalkStrip(25.5, 3.4, 9.0, 1.25);
+    // 恭敬路西側南北段人行道（緊貼西側建築牆面 x=-5.3，寬 1.15m，不壓縮車道！南段於 z=15.2 截斷留合法停車彎）
+    addSidewalkStrip(-4.60, -18.5, 1.15, 25);
+    addSidewalkStrip(-4.60, 10.6, 1.15, 9.2);
+    addSidewalkStrip(-4.60, 25.5, 1.15, 11.0);
+    // 恭敬路東側南北段人行道（緊貼東側建築牆面 x=+5.2，寬 1.15m）
+    addSidewalkStrip(4.55, -18.5, 1.15, 25);
+    addSidewalkStrip(4.55, 18.5, 1.15, 25);
+    // 東海街南北側人行道（緊貼建築牆面 z=-4.6/+4.8，寬 1.05m，保留近 7m 寬敞雙向車道！）
+    addSidewalkStrip(18.5, -4.05, 24, 1.05);
+    addSidewalkStrip(10.4, 4.15, 8.6, 1.05);
+    addSidewalkStrip(25.5, 4.15, 9.0, 1.05);
 
-    // 3. 四角「轉角外推 (Curb Extensions)」＋ 淑女坡無障礙緩衝停等廣場（與人行道同高 0.30m）
-    addSidewalkStrip(4.7, -4.6, 3.0, 2.6);
-    addSidewalkStrip(4.7, 4.6, 3.0, 2.6);
-    // 淑女坡口「無障礙通學緩衝廣場」（高 0.30m，完整包覆 192 號與 196 巷口）
-    addSidewalkStrip(-4.35, 0.0, 2.4, 12.0);
+    // 3. 四角「轉角外推 (Curb Extensions)」＋ 淑女坡無障礙緩衝停等廣場（與人行道同高 0.30m，收斂比例不吃車道）
+    addSidewalkStrip(4.55, -4.15, 1.45, 1.35);
+    addSidewalkStrip(4.55, 4.20, 1.45, 1.35);
+    // 淑女坡口「無障礙通學緩衝廣場」（貼西牆 x=-5.3，寬 1.35m，平整銜接斜坡且保留寬敞車道）
+    addSidewalkStrip(-4.60, 0.0, 1.35, 12.0);
 
     // 導盲警示黃磚帶（北、南、東三向退縮行穿線銜接處，《設計標準》第20條）
     var tactileMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.65 });
     [
-      [-3.35, -4.5, 0.42, 2.6],
-      [-3.35, 4.5, 0.42, 2.6],
-      [3.35, -4.5, 0.42, 2.6],
-      [3.35, 4.5, 0.42, 2.6],
-      [4.4, -3.5, 2.2, 0.42],
-      [4.4, 3.5, 2.2, 0.42]
+      [-4.05, -4.5, 0.36, 2.5],
+      [-4.05, 4.5, 0.36, 2.5],
+      [4.00, -4.5, 0.36, 2.5],
+      [4.00, 4.5, 0.36, 2.5],
+      [4.4, -3.72, 2.2, 0.36],
+      [4.4, 3.82, 2.2, 0.36]
     ].forEach(function (t) {
       var tb = new THREE.Mesh(new THREE.BoxGeometry(t[2], 0.03, t[3]), tactileMat);
       tb.position.set(t[0], SW_H + 0.025, t[1]); g.add(tb);
     });
 
-    // 4. 路口「抬升式減速平台 (Raised Speed Table)」（高 0.26m，具立體厚度陰影＋3D 楔形斜坡＋白三角斜坡標線！）
-    var tableBase = new THREE.Mesh(new THREE.BoxGeometry(8.2, TB_H, 11.2), [curbSideMat, curbSideMat, tableMat, curbSideMat, curbSideMat, curbSideMat]);
-    tableBase.position.set(0.7, TB_H / 2, 0);
+    // 4. 路口「抬升式減速平台 (Raised Speed Table)」（配合寬敞車道拓寬至 8.8m）
+    var tableBase = new THREE.Mesh(new THREE.BoxGeometry(8.8, TB_H, 11.2), [curbSideMat, curbSideMat, tableMat, curbSideMat, curbSideMat, curbSideMat]);
+    tableBase.position.set(0.6, TB_H / 2, 0);
     tableBase.castShadow = true;
     tableBase.receiveShadow = true;
     g.add(tableBase);
@@ -1045,25 +1045,25 @@
       return rg;
     }
 
-    // 北向斜坡 (z = -7.8 爬升至 -5.6)
-    var rampN = buildWedgeRamp(5.9, RAMP_LEN, TB_H);
+    // 北向斜坡 (z = -7.8 爬升至 -5.6，全寬 7.5m 覆蓋寬敞雙向車道)
+    var rampN = buildWedgeRamp(7.5, RAMP_LEN, TB_H);
     rampN.rotation.y = -Math.PI / 2;
-    rampN.position.set(0, 0, -5.6 - RAMP_LEN / 2);
+    rampN.position.set(-0.02, 0, -5.6 - RAMP_LEN / 2);
     g.add(rampN);
 
-    // 南向斜坡 (z = +7.8 爬升至 +5.6)
-    var rampS = buildWedgeRamp(5.9, RAMP_LEN, TB_H);
+    // 南向斜坡 (z = +7.8 爬升至 +5.6，全寬 7.5m)
+    var rampS = buildWedgeRamp(7.5, RAMP_LEN, TB_H);
     rampS.rotation.y = Math.PI / 2;
-    rampS.position.set(0, 0, 5.6 + RAMP_LEN / 2);
+    rampS.position.set(-0.02, 0, 5.6 + RAMP_LEN / 2);
     g.add(rampS);
 
-    // 東向東海街斜坡 (x = +7.0 爬升至 +4.8)
-    var rampE = buildWedgeRamp(5.5, RAMP_LEN, TB_H);
+    // 東向東海街斜坡 (x = +7.2 爬升至 +5.0，全寬 6.8m)
+    var rampE = buildWedgeRamp(6.8, RAMP_LEN, TB_H);
     rampE.rotation.y = Math.PI;
-    rampE.position.set(4.8 + RAMP_LEN / 2, 0, 0);
+    rampE.position.set(5.0 + RAMP_LEN / 2, 0, 0.05);
     g.add(rampE);
 
-    // 5. 三向「退縮式白色枕木紋行穿線」（僅設於北、南、東外圍退縮區，不在馬路正中央畫線！）
+    // 5. 三向「退縮式白色枕木紋行穿線」（僅設於北、南、東外圍退縮區，配合寬敞車道拓寬）
     var cwY = TB_H + 0.012;
     function addCrosswalkX(zPos, xStart, xEnd, width) {
       for (var x = xStart; x <= xEnd; x += 0.85) {
@@ -1082,39 +1082,39 @@
       }
     }
     // 北向行穿線、南向行穿線（橫跨恭敬路左右兩側，退縮至 z = ±4.5）
-    addCrosswalkX(-4.5, -2.5, 2.6, 2.4);
-    addCrosswalkX(4.5, -2.5, 2.6, 2.4);
+    addCrosswalkX(-4.5, -3.3, 3.35, 2.4);
+    addCrosswalkX(4.5, -3.3, 3.35, 2.4);
     // 東向行穿線（橫跨東海街，退縮至 x = +4.4）
-    addCrosswalkZ(4.4, -2.2, 2.3, 2.2);
+    addCrosswalkZ(4.4, -2.9, 3.0, 2.2);
 
-    // 停止線（退離斜坡外緣）＋ 路面「30」交通寧靜區標字
-    var stopN = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 0.35), whiteMat);
-    stopN.rotation.x = -Math.PI / 2; stopN.position.set(-1.45, y + 0.01, -9.0); g.add(stopN);
-    var stopS = stopN.clone(); stopS.position.set(1.45, y + 0.01, 9.0); g.add(stopS);
-    var stopE = new THREE.Mesh(new THREE.PlaneGeometry(0.35, 2.6), whiteMat);
-    stopE.rotation.x = -Math.PI / 2; stopE.position.set(8.2, y + 0.01, -1.4); g.add(stopE);
+    // 停止線（退離斜坡外緣，對齊寬敞車道中心）＋ 路面「30」交通寧靜區標字
+    var stopN = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 0.35), whiteMat);
+    stopN.rotation.x = -Math.PI / 2; stopN.position.set(-1.85, y + 0.01, -9.0); g.add(stopN);
+    var stopS = stopN.clone(); stopS.position.set(1.85, y + 0.01, 9.0); g.add(stopS);
+    var stopE = new THREE.Mesh(new THREE.PlaneGeometry(0.35, 3.1), whiteMat);
+    stopE.rotation.x = -Math.PI / 2; stopE.position.set(8.3, y + 0.01, -1.7); g.add(stopE);
 
     var s30Tex = createRoadTextTexture('30', '#fef08a');
     var s30N = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9), new THREE.MeshBasicMaterial({ map: s30Tex, transparent: true }));
-    s30N.rotation.x = -Math.PI / 2; s30N.position.set(-1.45, y + 0.01, -11.6); g.add(s30N);
-    var s30S = s30N.clone(); s30S.rotation.z = Math.PI; s30S.position.set(1.45, y + 0.01, 11.6); g.add(s30S);
+    s30N.rotation.x = -Math.PI / 2; s30N.position.set(-1.85, y + 0.01, -11.6); g.add(s30N);
+    var s30S = s30N.clone(); s30S.rotation.z = Math.PI; s30S.position.set(1.85, y + 0.01, 11.6); g.add(s30S);
 
-    // 綠色人行道上的白色行人專用圖示（貼合抬升人行道表面 SW_H + 0.028）
+    // 綠色人行道上的白色行人專用圖示（居中對齊靠牆人行道）
     var pedIconTex = createPedIconTexture();
     var pedIconMat = new THREE.MeshBasicMaterial({ map: pedIconTex, transparent: true });
-    [[-3.95, -11.5, 0], [3.95, -11.5, 0], [-3.95, 11.5, 0], [3.95, 11.5, 0], [11.5, -3.4, Math.PI / 2], [11.5, 3.4, Math.PI / 2]].forEach(function (p) {
-      var ic = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.8), pedIconMat);
+    [[-4.60, -11.5, 0], [4.55, -11.5, 0], [-4.60, 11.5, 0], [4.55, 11.5, 0], [11.5, -4.05, Math.PI / 2], [11.5, 4.15, Math.PI / 2]].forEach(function (p) {
+      var ic = new THREE.Mesh(new THREE.PlaneGeometry(0.76, 1.55), pedIconMat);
       ic.rotation.x = -Math.PI / 2; ic.rotation.z = p[2];
       ic.position.set(p[0], SW_H + 0.028, p[1]);
       g.add(ic);
     });
 
-    // 6. 防撞軟桿／低矮護柱 (Bollards) — 立於抬升人行道緣石上（西側中央加設護柱引導行人走南北兩側行穿線）
+    // 6. 防撞軟桿／低矮護柱 (Bollards) — 立於抬升人行道緣石外緣，絕不吃車道空間
     var bollardCoords = [
-      [-3.15, -5.8], [-3.15, -2.8], [-3.15, -1.2], [-3.15, 0.3], [-3.15, 1.8], [-3.15, 3.0], [-3.15, 5.8],
-      [-3.15, -8.5], [-3.15, 8.5],
-      [3.15, -5.8], [3.15, -3.1], [3.15, 3.1], [3.15, 5.8], [3.15, -8.5], [3.15, 8.5],
-      [5.9, -2.8], [8.5, -2.8], [5.9, 2.8], [8.5, 2.8]
+      [-3.96, -5.8], [-3.96, -2.8], [-3.96, -1.2], [-3.96, 0.3], [-3.96, 1.8], [-3.96, 3.0], [-3.96, 5.8],
+      [-3.96, -8.8], [-3.96, 8.8],
+      [3.92, -5.8], [3.92, -3.1], [3.92, 3.1], [3.92, 5.8], [3.92, -8.8], [3.92, 8.8],
+      [6.0, -3.50], [8.8, -3.50], [6.0, 3.60], [8.8, 3.60]
     ];
     bollardCoords.forEach(function (c) {
       var b = buildBollard(c[0], c[1], 0x0f766e);
@@ -1124,48 +1124,47 @@
 
     // 7. 增設太陽能閃光號誌（恭敬路閃黃燈、東海街閃紅燈！）
     var sigYellowN = buildFlashingSignal(0xfacc15, 0, Math.PI);
-    sigYellowN.group.position.set(3.8, 0, -5.8);
+    sigYellowN.group.position.set(4.45, 0, -5.9);
     g.add(sigYellowN.group);
     this.signals.push(sigYellowN);
 
     var sigYellowS = buildFlashingSignal(0xfacc15, 0, 0);
-    sigYellowS.group.position.set(-3.8, 0, 5.8);
+    sigYellowS.group.position.set(-4.45, 0, 5.9);
     g.add(sigYellowS.group);
     this.signals.push(sigYellowS);
 
     var sigRedE = buildFlashingSignal(0xef4444, Math.PI, -Math.PI / 2);
-    sigRedE.group.position.set(6.2, 0, -3.6);
+    sigRedE.group.position.set(6.4, 0, -4.15);
     g.add(sigRedE.group);
     this.signals.push(sigRedE);
 
     // 8. 增設標準立面標誌（八角「停」標誌、「當心行人」標誌、「速限30」標誌）
-    g.add(buildSignPost(createOctagonStopTexture(), 6.8, -3.3, Math.PI / 2, 0.8));
-    g.add(buildSignPost(createPedWarningTexture(), -3.6, -7.8, Math.PI, 0.78));
-    g.add(buildSignPost(createPedWarningTexture(), 3.6, 7.8, 0, 0.78));
-    g.add(buildSignPost(createSpeed30Texture(), -3.6, -12.5, Math.PI, 0.7));
+    g.add(buildSignPost(createOctagonStopTexture(), 7.0, -3.9, Math.PI / 2, 0.8));
+    g.add(buildSignPost(createPedWarningTexture(), -4.35, -7.8, Math.PI, 0.78));
+    g.add(buildSignPost(createPedWarningTexture(), 4.35, 7.8, 0, 0.78));
+    g.add(buildSignPost(createSpeed30Texture(), -4.35, -12.5, Math.PI, 0.7));
 
-    // 9. 三處高位置全向廣角凸面反光鏡（設於外推人行道外緣、完全遠離建物牆面，鏡面正對路口中心！）
-    // 鏡面預設朝 +Z，角度 = atan2(dx, dz) 精準對準路口來車與行人方向
-    var mSW = buildConvexMirror(Math.atan2(4.0 - (-3.55), -1.5 - 2.85));
-    mSW.position.set(-3.55, SW_H, 2.85); g.add(mSW);
+    // 9. 三處高位置全向廣角凸面反光鏡（設於外推人行道外緣、遠離建物牆面且不佔車道，鏡面正對路口中心！）
+    var mSW = buildConvexMirror(Math.atan2(4.0 - (-4.15), -1.5 - 2.85));
+    mSW.position.set(-4.15, SW_H, 2.85); g.add(mSW);
 
-    var mNE = buildConvexMirror(Math.atan2(-2.0 - 3.85, 1.5 - (-3.85)));
-    mNE.position.set(3.85, SW_H, -3.85); g.add(mNE);
+    var mNE = buildConvexMirror(Math.atan2(-2.0 - 4.15, 1.5 - (-3.75)));
+    mNE.position.set(4.15, SW_H, -3.75); g.add(mNE);
 
-    var mSE = buildConvexMirror(Math.atan2(-2.0 - 3.85, -1.5 - 3.85));
-    mSE.position.set(3.85, SW_H, 3.85); g.add(mSE);
+    var mSE = buildConvexMirror(Math.atan2(-2.0 - 4.15, -1.5 - 3.85));
+    mSE.position.set(4.15, SW_H, 3.85); g.add(mSE);
 
-    // 10. 行穿線專用 LED 夜間投光照明路燈（徹底解決夜間陰暗問題！）
+    // 10. 行穿線專用 LED 夜間投光照明路燈（升級淑女坡口既有燈具＋補強三向行穿線投光）
     var l1 = buildStreetLight(0, true); l1.group.position.set(-4.9, 0, -4.4); g.add(l1.group);
-    var l2 = buildStreetLight(Math.PI, true); l2.group.position.set(5.2, 0, 4.8); g.add(l2.group);
-    var l3 = buildStreetLight(Math.PI / 2, true); l3.group.position.set(-4.8, 0, 0.4); g.add(l3.group);
+    var l2 = buildStreetLight(Math.PI, true); l2.group.position.set(4.9, 0, 4.6); g.add(l2.group);
+    var l3 = buildStreetLight(Math.PI / 2, true); l3.group.position.set(-4.9, 0, 1.8); g.add(l3.group);
     this.afterLights.push(l1, l2, l3);
 
     // 合法停車彎（移至距離路口 > 15m 處之內縮停車格，不佔人行道、不影響 10m 視距！）
     var legalCar = buildVehicle('sedan', 0xf8fafc);
-    legalCar.position.set(-3.95, 0, 17.6); g.add(legalCar);
+    legalCar.position.set(-4.35, 0, 17.6); g.add(legalCar);
     var legalCar2 = buildVehicle('sedan', 0xe2e8f0);
-    legalCar2.rotation.y = Math.PI / 2; legalCar2.position.set(17.8, 0, 3.15); g.add(legalCar2);
+    legalCar2.rotation.y = Math.PI / 2; legalCar2.position.set(17.8, 0, 3.75); g.add(legalCar2);
 
     // 動態示範：減速停讓的轎車＋由左右（南北）兩側人行道與退縮行穿線安全通過的學生們
     var afterCar = buildVehicle('sedan', 0x3b82f6);
@@ -1175,7 +1174,7 @@
     var afterStudent2 = buildPedestrian(0xf59e0b, true); // 走南側人行道與南側行穿線
     g.add(afterStudent2);
     var afterStudent3 = buildPedestrian(0x6366f1, false);
-    afterStudent3.position.set(4.0, SW_H + 0.02, -9.8);
+    afterStudent3.position.set(4.55, SW_H + 0.02, -9.8);
     g.add(afterStudent3);
 
     this.animEntities.afterCar = afterCar;
@@ -1184,25 +1183,25 @@
 
     // 北側動線：淑女坡緩衝廣場 -> 西側人行道往北 -> 北側行穿線(z=-4.5) -> 東海街北側人行道
     this.animEntities.pedPathNorth = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-4.1, 0.31, 0.2),
-      new THREE.Vector3(-4.0, 0.31, -2.6),
-      new THREE.Vector3(-3.8, 0.31, -4.4),
-      new THREE.Vector3(-1.5, 0.27, -4.5),
-      new THREE.Vector3(1.5, 0.27, -4.5),
-      new THREE.Vector3(4.0, 0.31, -4.4),
-      new THREE.Vector3(6.5, 0.31, -3.5),
-      new THREE.Vector3(12.0, 0.31, -3.4)
+      new THREE.Vector3(-4.65, 0.31, 0.2),
+      new THREE.Vector3(-4.60, 0.31, -2.6),
+      new THREE.Vector3(-4.35, 0.31, -4.4),
+      new THREE.Vector3(-1.8, 0.27, -4.5),
+      new THREE.Vector3(1.8, 0.27, -4.5),
+      new THREE.Vector3(4.45, 0.31, -4.4),
+      new THREE.Vector3(6.8, 0.31, -4.05),
+      new THREE.Vector3(12.5, 0.31, -4.05)
     ]);
     // 南側動線：淑女坡緩衝廣場 -> 西側人行道往南 -> 南側行穿線(z=+4.5) -> 東海街南側人行道
     this.animEntities.pedPathSouth = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-4.1, 0.31, 0.5),
-      new THREE.Vector3(-4.0, 0.31, 2.8),
-      new THREE.Vector3(-3.8, 0.31, 4.4),
-      new THREE.Vector3(-1.5, 0.27, 4.5),
-      new THREE.Vector3(1.5, 0.27, 4.5),
-      new THREE.Vector3(4.0, 0.31, 4.4),
-      new THREE.Vector3(6.5, 0.31, 3.5),
-      new THREE.Vector3(12.0, 0.31, 3.4)
+      new THREE.Vector3(-4.65, 0.31, 0.5),
+      new THREE.Vector3(-4.60, 0.31, 2.8),
+      new THREE.Vector3(-4.35, 0.31, 4.4),
+      new THREE.Vector3(-1.8, 0.27, 4.5),
+      new THREE.Vector3(1.8, 0.27, 4.5),
+      new THREE.Vector3(4.45, 0.31, 4.4),
+      new THREE.Vector3(6.8, 0.31, 4.15),
+      new THREE.Vector3(12.5, 0.31, 4.15)
     ]);
 
     // ── After 專屬：綠色暢通視距三角形與改善亮點標註 Overlay ──
@@ -1471,7 +1470,7 @@
           carY = rp2 * 0.26;
           pitchX = 0.115;
         }
-        aCar.position.set(-1.45, carY, carZ);
+        aCar.position.set(-1.85, carY, carZ);
         aCar.rotation.set(pitchX, 0, 0);
       }
 
