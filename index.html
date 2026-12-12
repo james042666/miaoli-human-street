@@ -404,6 +404,71 @@
     .s11-ref-tag { font-size: 10.5px; font-weight: 800; color: #0f766e; letter-spacing: 0.4px; }
     .s11-ref-txt { font-size: 12px; line-height: 1.38; color: #1e293b; font-weight: 600; }
 
+    /* Slide 2: Satellite Aerial Map + Nearby Intersections */
+    .sat-frame {
+      position: relative; width: 100%; height: 100%; min-height: 0;
+      border-radius: 14px; overflow: hidden; background: #0b132b;
+      border: 2px solid #cbd5e1; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .sat-svg { width: 100%; height: 100%; display: block; object-fit: cover; }
+    @keyframes satPulse {
+      0%   { r: 10; opacity: 0.95; }
+      70%  { r: 28; opacity: 0; }
+      100% { r: 28; opacity: 0; }
+    }
+    .sat-pulse-ring { animation: satPulse 2.2s ease-out infinite; }
+    .sat-north {
+      position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(15, 23, 42, 0.86); border: 1px solid rgba(255,255,255,0.28);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #fff; font-size: 10px; font-weight: 900; line-height: 1; gap: 1px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+    }
+    .sat-scale {
+      position: absolute; bottom: 10px; right: 12px;
+      background: rgba(15, 23, 42, 0.86); color: #e2e8f0;
+      padding: 5px 10px; border-radius: 8px; font-size: 10.5px; font-weight: 800;
+      border: 1px solid rgba(255,255,255,0.16); display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .sat-scale-bar { width: 78px; height: 5px; border-bottom: 2px solid #fff; border-left: 2px solid #fff; border-right: 2px solid #fff; }
+    .sat-legend {
+      position: absolute; bottom: 10px; left: 10px;
+      background: rgba(15, 23, 42, 0.86); color: #f8fafc;
+      padding: 6px 11px; border-radius: 9px; font-size: 11.2px; font-weight: 700;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(4px);
+    }
+    .sat-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+    .sat-side { display: flex; flex-direction: column; gap: 8px; height: 100%; min-height: 0; }
+    .sat-target-box {
+      background: linear-gradient(135deg, #0f172a, #065f46); color: #fff;
+      border-radius: 12px; padding: 10px 14px; flex-shrink: 0;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+    }
+    .sat-target-box strong { color: #6ee7b7; font-size: 11px; letter-spacing: 0.6px; display: block; }
+    .sat-target-box div { font-size: 14px; font-weight: 800; margin-top: 2px; }
+    .sat-list {
+      flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(6, 1fr); gap: 6px;
+    }
+    .sat-item {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px;
+      padding: 6px 10px; display: flex; align-items: center; gap: 9px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .sat-num {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 900; color: #fff; background: #0284c7;
+    }
+    .sat-num.amber { background: #d97706; }
+    .sat-num.purple { background: #7c3aed; }
+    .sat-item-body { min-width: 0; flex: 1; }
+    .sat-item-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+    .sat-item-name { font-size: 12.6px; font-weight: 800; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sat-item-dist { font-size: 10.8px; font-weight: 700; color: #0f766e; background: #ecfdf5; padding: 1px 6px; border-radius: 99px; flex-shrink: 0; }
+    .sat-item-desc { font-size: 11.2px; color: #475569; line-height: 1.3; margin-top: 1px; }
+
     /* KPI Boxes */
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .kpi {
@@ -461,7 +526,7 @@
     </div>
     <div class="topbar-right">
       <button class="nav-btn" onclick="prevSlide()">← 上一頁</button>
-      <span class="slide-counter" id="slideCounter">1 / 11</span>
+      <span class="slide-counter" id="slideCounter">1 / 12</span>
       <button class="nav-btn" onclick="nextSlide()">下一頁 →</button>
       <button class="nav-btn" onclick="toggleTOC()">☰ 目錄</button>
       <button class="nav-btn" onclick="toggleNotes()">🎤 講稿 (N)</button>
@@ -511,8 +576,207 @@
       </div>
     </section>
 
-    <!-- ==================== SLIDE 2: SITE CONTEXT ==================== -->
-    <section class="slide" data-title="2. 基地選址與場域定位"
+    <!-- ==================== SLIDE 2: SATELLITE MAP & NEARBY INTERSECTIONS ==================== -->
+    <section class="slide" data-title="2. 恭敬路衛星航照圖與周邊路口總覽"
+      data-note="在深入剖析這個路口之前，先帶大家從高空衛星航照圖看整個大區域的位置關係！畫面正中央閃爍紅星的就是我們的研究基地——恭敬路 192 號（恭敬路×東海街／淑女坡口）。往西邊馬上就是國立聯合大學二坪校區（看得見藍色操場）以及台13線尖豐公路×聯大路口；往東走東海街 151 公尺就接到苗栗主要幹道「中正路」與苗栗地方法院、全家、美廉社；南北向沿著恭敬路則串聯了 140 巷、寶樹路與中正路 1218 巷（通往全聯與好客坡），這也是為什麼本路口匯集了大量學生步行與社區通勤車流！">
+      <div class="s-header" style="margin-bottom:12px; padding-bottom:8px;">
+        <div>
+          <div class="s-kicker">01｜Aerial Satellite Overview</div>
+          <h2 class="s-title">恭敬路衛星航照圖：基地位置與周邊重要路口分布</h2>
+        </div>
+        <span class="s-pill">苗栗市恭敬里・圖資來源：Esri World Imagery &amp; OSM</span>
+      </div>
+      <div class="s-body">
+        <div class="grid-2-1">
+          <!-- Left: Real Stitched Satellite Photo + Pixel-Exact SVG Overlay -->
+          <div class="sat-frame">
+            <svg class="sat-svg" viewBox="0 0 840 560" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <filter id="satShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#000" flood-opacity="0.75"/>
+                </filter>
+              </defs>
+              <!-- Real Satellite Imagery -->
+              <image href="./satellite_map.jpg" x="0" y="0" width="840" height="560" preserveAspectRatio="xMidYMid slice"/>
+              <!-- Subtle contrast scrim so labels pop -->
+              <rect x="0" y="0" width="840" height="560" fill="rgba(15,23,42,0.10)"/>
+
+              <!-- Highlighted Road Corridors -->
+              <!-- 恭敬路 (Amber) -->
+              <polyline points="418,18 418,75 381,149 396,281 413,442 426,555"
+                fill="none" stroke="#f59e0b" stroke-width="5.5" stroke-opacity="0.82" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- 東海街 (Cyan) -->
+              <polyline points="396,281 430,281 534,272"
+                fill="none" stroke="#38bdf8" stroke-width="5.5" stroke-opacity="0.9" stroke-linecap="round"/>
+              <!-- 淑女坡通學步道 (Emerald dashed) -->
+              <polyline points="396,281 350,312 308,342"
+                fill="none" stroke="#34d399" stroke-width="4.5" stroke-dasharray="7,5" stroke-linecap="round"/>
+              <!-- 中正路主幹道 (White-Blue) -->
+              <polyline points="510,5 514,59 526,188 534,272 540,335 548,441 564,555"
+                fill="none" stroke="#e2e8f0" stroke-width="4.5" stroke-opacity="0.72" stroke-linecap="round"/>
+              <!-- 寶樹路 & 勝利路 & 中正路1218巷 -->
+              <polyline points="418,75 514,59 640,76" fill="none" stroke="#93c5fd" stroke-width="3.2" stroke-opacity="0.75"/>
+              <polyline points="413,442 548,441" fill="none" stroke="#93c5fd" stroke-width="3.2" stroke-opacity="0.75"/>
+              <!-- 台13線尖豐公路 & 聯大路 -->
+              <polyline points="315,5 240,120 171,218 110,360 35,515" fill="none" stroke="#c084fc" stroke-width="4" stroke-opacity="0.75"/>
+              <polyline points="5,195 100,180 171,218" fill="none" stroke="#c084fc" stroke-width="4" stroke-opacity="0.75"/>
+
+              <!-- Road Name Badges -->
+              <g filter="url(#satShadow)">
+                <rect x="315" y="196" width="54" height="21" rx="5" fill="rgba(217,119,6,0.95)"/>
+                <text x="342" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">恭敬路</text>
+
+                <rect x="444" y="246" width="54" height="21" rx="5" fill="rgba(2,132,199,0.95)"/>
+                <text x="471" y="261" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">東海街</text>
+
+                <rect x="546" y="168" width="54" height="21" rx="5" fill="rgba(30,41,59,0.92)" stroke="#cbd5e1" stroke-width="1"/>
+                <text x="573" y="183" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">中正路</text>
+
+                <rect x="296" y="294" width="60" height="20" rx="5" fill="rgba(5,150,105,0.95)"/>
+                <text x="326" y="308" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">淑女坡</text>
+              </g>
+
+              <!-- Major Landmark Tags -->
+              <g filter="url(#satShadow)">
+                <rect x="148" y="366" width="166" height="26" rx="7" fill="rgba(15,23,42,0.88)" stroke="#34d399" stroke-width="1.5"/>
+                <text x="231" y="383" text-anchor="middle" font-size="12.5" font-weight="800" fill="#6ee7b7">🏫 國立聯合大學二坪校區</text>
+
+                <rect x="572" y="316" width="126" height="24" rx="7" fill="rgba(15,23,42,0.88)" stroke="#93c5fd" stroke-width="1.4"/>
+                <text x="635" y="332" text-anchor="middle" font-size="12" font-weight="800" fill="#e0f2fe">⚖️ 苗栗地方法院</text>
+              </g>
+
+              <!-- 6 Surrounding Intersection Pins -->
+              <!-- ① 中正路 × 東海街 (534, 272) -->
+              <g filter="url(#satShadow)">
+                <circle cx="534" cy="272" r="12" fill="#0284c7" stroke="#fff" stroke-width="2.2"/>
+                <text x="534" y="276.5" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">1</text>
+                <rect x="551" y="258" width="120" height="22" rx="5" fill="rgba(15,23,42,0.9)"/>
+                <text x="611" y="273" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">中正路 × 東海街</text>
+              </g>
+
+              <!-- ② 中正路 × 勝利路 × 寶樹路 (514, 59) -->
+              <g filter="url(#satShadow)">
+                <circle cx="514" cy="59" r="12" fill="#0284c7" stroke="#fff" stroke-width="2.2"/>
+                <text x="514" y="63.5" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">2</text>
+                <rect x="531" y="45" width="150" height="22" rx="5" fill="rgba(15,23,42,0.9)"/>
+                <text x="606" y="60" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">中正路 × 勝利/寶樹路</text>
+              </g>
+
+              <!-- ③ 恭敬路 × 寶樹路 (418, 75) -->
+              <g filter="url(#satShadow)">
+                <circle cx="418" cy="75" r="12" fill="#d97706" stroke="#fff" stroke-width="2.2"/>
+                <text x="418" y="79.5" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">3</text>
+                <rect x="282" y="62" width="118" height="22" rx="5" fill="rgba(15,23,42,0.9)"/>
+                <text x="341" y="77" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fde68a">恭敬路 × 寶樹路</text>
+              </g>
+
+              <!-- ④ 恭敬路 × 140巷 (381, 149) -->
+              <g filter="url(#satShadow)">
+                <circle cx="381" cy="149" r="12" fill="#d97706" stroke="#fff" stroke-width="2.2"/>
+                <text x="381" y="153.5" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">4</text>
+                <rect x="236" y="136" width="128" height="22" rx="5" fill="rgba(15,23,42,0.9)"/>
+                <text x="300" y="151" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fde68a">恭敬路 × 140巷</text>
+              </g>
+
+              <!-- ⑤ 恭敬路 × 中正路1218巷 (413, 442) -->
+              <g filter="url(#satShadow)">
+                <circle cx="413" cy="442" r="12" fill="#d97706" stroke="#fff" stroke-width="2.2"/>
+                <text x="413" y="446.5" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">5</text>
+                <rect x="431" y="429" width="150" height="22" rx="5" fill="rgba(15,23,42,0.9)"/>
+                <text x="506" y="444" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fde68a">恭敬路 × 中正路1218巷</text>
+              </g>
+
+              <!-- ⑥ 台13線尖豐公路 × 聯大路 (171, 218) -->
+              <g filter="url(#satShadow)">
+                <circle cx="171" cy="218" r="12" fill="#7c3aed" stroke="#fff" stroke-width="2.2"/>
+                <text x="171" y="222.5" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">6</text>
+                <rect x="184" y="228" width="166" height="22" rx="5" fill="rgba(15,23,42,0.92)"/>
+                <text x="267" y="243" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e9d5ff">台13線(尖豐公路) × 聯大路</text>
+              </g>
+
+              <!-- ★ TARGET INTERSECTION: 恭敬路 × 東海街 (396, 281) -->
+              <circle class="sat-pulse-ring" cx="396" cy="281" r="16" fill="none" stroke="#ef4444" stroke-width="3.5"/>
+              <g filter="url(#satShadow)">
+                <circle cx="396" cy="281" r="13" fill="#dc2626" stroke="#ffffff" stroke-width="3"/>
+                <text x="396" y="285.5" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">★</text>
+                <rect x="206" y="266" width="172" height="25" rx="6" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+                <text x="292" y="283" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">目標基地：恭敬路 192 號</text>
+              </g>
+            </svg>
+            <div class="sat-north" title="北方">
+              <span style="color:#ef4444; font-size:12px;">▲</span>
+              <span>N</span>
+            </div>
+            <div class="sat-scale">
+              <span>約 100 公尺</span>
+              <div class="sat-scale-bar"></div>
+            </div>
+            <div class="sat-legend">
+              <span><i class="sat-dot" style="background:#dc2626;"></i>目標改善路口</span>
+              <span><i class="sat-dot" style="background:#f59e0b;"></i>恭敬路</span>
+              <span><i class="sat-dot" style="background:#38bdf8;"></i>東海街</span>
+              <span><i class="sat-dot" style="background:#34d399;"></i>淑女坡通學道</span>
+              <span><i class="sat-dot" style="background:#c084fc;"></i>台13線／聯大路</span>
+            </div>
+          </div>
+
+          <!-- Right: Structured Nearby Intersections Legend -->
+          <div class="sat-side">
+            <div class="sat-target-box">
+              <strong>★ TARGET INTERSECTION｜研究基地</strong>
+              <div>恭敬路 192 號（恭敬路 × 東海街／淑女坡口）</div>
+            </div>
+            <div class="sat-list">
+              <div class="sat-item">
+                <span class="sat-num">1</span>
+                <div class="sat-item-body">
+                  <div class="sat-item-top"><span class="sat-item-name">中正路 × 東海街</span><span class="sat-item-dist">東 151m</span></div>
+                  <div class="sat-item-desc">銜接主幹道、苗栗地方法院、全家、美廉社與公車站</div>
+                </div>
+              </div>
+              <div class="sat-item">
+                <span class="sat-num">2</span>
+                <div class="sat-item-body">
+                  <div class="sat-item-top"><span class="sat-item-name">中正路 × 勝利路 × 寶樹路</span><span class="sat-item-dist">東北 273m</span></div>
+                  <div class="sat-item-desc">南苗美食與超商商圈核心，北向車流主要匯入口</div>
+                </div>
+              </div>
+              <div class="sat-item">
+                <span class="sat-num amber">3</span>
+                <div class="sat-item-body">
+                  <div class="sat-item-top"><span class="sat-item-name">恭敬路 × 寶樹路</span><span class="sat-item-dist">北 225m</span></div>
+                  <div class="sat-item-desc">恭敬路北端進出聯絡口，銜接社區與中正路</div>
+                </div>
+              </div>
+              <div class="sat-item">
+                <span class="sat-num amber">4</span>
+                <div class="sat-item-body">
+                  <div class="sat-item-top"><span class="sat-item-name">恭敬路 × 恭敬路 140 巷</span><span class="sat-item-dist">北 144m</span></div>
+                  <div class="sat-item-desc">鄰里住宅巷道交口，鄰近恭敬社區活動中心</div>
+                </div>
+              </div>
+              <div class="sat-item">
+                <span class="sat-num amber">5</span>
+                <div class="sat-item-body">
+                  <div class="sat-item-top"><span class="sat-item-name">恭敬路 × 中正路 1218 巷</span><span class="sat-item-dist">南 176m</span></div>
+                  <div class="sat-item-desc">南側租屋區交口，通往全聯福利中心與聯大好客坡</div>
+                </div>
+              </div>
+              <div class="sat-item">
+                <span class="sat-num purple">6</span>
+                <div class="sat-item-body">
+                  <div class="sat-item-top"><span class="sat-item-name">台13線（尖豐公路）× 聯大路</span><span class="sat-item-dist">西 250m</span></div>
+                  <div class="sat-item-desc">聯大二坪校區主要聯外幹道，學生由校內沿淑女坡直下本口</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: SITE CONTEXT ==================== -->
+    <section class="slide" data-title="3. 基地選址與場域定位"
       data-note="這頁說明為什麼這個路口特別值得改：透過 OpenStreetMap 實測路網可發現，恭敬路 192 號旁正是通往聯大二坪校區的『淑女坡（恭敬路196巷）』通學坡道，正對面就是通往中正路全家、美廉社與地方法院公車站的東海街！每天有大量學生步行穿越，卻完全沒有任何行人設施。">
       <div class="s-header">
         <div>
@@ -589,7 +853,7 @@
     </section>
 
     <!-- ==================== SLIDE 3: PROBLEMS PART 1 ==================== -->
-    <section class="slide" data-title="3. 現場踏查問題（一）：零人行道與淑女坡危機"
+    <section class="slide" data-title="4. 現場踏查問題（一）：零人行道與淑女坡危機"
       data-note="從這三張現場實拍照可以看到最直接的步行危機：圖一與圖二清楚顯示恭敬路 196 巷（淑女坡）是一個陡峭水泥斜坡，直接衝進柏油馬路，出口不但沒有平坦緩衝區，更被銀色廂型車緊貼網狀線違停堵死視線！圖三則是恭敬路南向視角，兩側完全沒有人行道，騎樓被盆栽、機車和停放汽車佔滿，行人只能被迫走在車道上。">
       <div class="s-header">
         <div>
@@ -637,7 +901,7 @@
     </section>
 
     <!-- ==================== SLIDE 4: PROBLEMS PART 2 ==================== -->
-    <section class="slide" data-title="4. 現場踏查問題（二）：零行穿線、缺號誌反光鏡與轉角障礙"
+    <section class="slide" data-title="5. 現場踏查問題（二）：零行穿線、缺號誌反光鏡與轉角障礙"
       data-note="再看另外三個角度的實拍照，可以歸納出另外四大結構性問題：第一，四向路口完全沒有畫設行人穿越道線（斑馬線），只畫了黃色網狀線，讓行人路權完全隱形；第二，東海街雖然有白色讓路標線，但缺乏立面『停車再開』標誌、閃光號誌與全向反光鏡；第三，轉角沒有外推與減速設施，汽機車高速切西瓜轉彎；第四，東南角雙電線桿與東北角紅線違停機車嚴重壓縮轉角空間。">
       <div class="s-header">
         <div>
@@ -685,7 +949,7 @@
     </section>
 
     <!-- ==================== SLIDE 5: LEGAL EVIDENCE ==================== -->
-    <section class="slide" data-title="5. 台灣人本法源依據與合規檢核表"
+    <section class="slide" data-title="6. 台灣人本法源依據與合規檢核表"
       data-note="接下來是本報告最關鍵的法源支撐：我們對照內政部國土管理署『市區道路人本環境建置網（sidewalk.nlma.gov.tw）』所收錄的《市區道路及附屬工程設計標準》、《設計規範》、《行人交通安全設施條例》，以及交通部《標誌標線號誌設置規則》與《道安規則》。特別要強調第 6 項：路口路面墊高（抬升式減速平台）是完全合法的正規設計，明文載於《市區道路及附屬工程設計規範》第 12 章第 12.5.2 節『交岔路口之墊高／減速台』，高度 7.5–15cm、斜坡 1:10–1:25！">
       <div class="s-header">
         <div>
@@ -754,7 +1018,7 @@
     </section>
 
     <!-- ==================== SLIDE 6: 3D BEFORE ==================== -->
-    <section class="slide" data-title="6. 3D 互動建模（改善前）：現況與夜間死角模擬"
+    <section class="slide" data-title="7. 3D 互動建模（改善前）：現況與夜間死角模擬"
       data-note="這頁直接內嵌了依據 6 張實拍照與真實路網尺寸建立的『改善前 3D 模型』！我現場旋轉給大家看：可以看到 192 號前違停的銀色廂型車（紅色區域即為被擋死的視距死角），還有正從淑女坡走出來被迫閃躲車流的學生。更關鍵的是，當我按下『🌙 夜間模式』，雖然淑女坡口的路名牌桿上原本就有一盞舊式路燈，但單燈照度有限加上違停廂型車遮蔽光線，對側轉角依然昏暗危險！">
       <div class="s-header">
         <div>
@@ -802,7 +1066,7 @@
     </section>
 
     <!-- ==================== SLIDE 7: IMPROVEMENT STRATEGY ==================== -->
-    <section class="slide" data-title="7. 人本改善策略與建築級道路斷面重分配"
+    <section class="slide" data-title="8. 人本改善策略與建築級道路斷面重分配"
       data-note="在展示改善後 3D 模型前，先說明我們的空間尺寸是怎麼『變出來』的！其實不用徵收拆房子，只要依據《市區道路及附屬工程設計標準》第11條，把原本過寬、誘發超速與違停的車道瘦身到合法的 2.8–2.9m 服務車道，馬上就能在恭敬路雙側釋放出各 1.6m 的人行道空間（行人路權由 0% 躍升至 33%），點擊上方切換按鈕也可以看東海街 8.0m 的配置！">
       <div class="s-header" style="margin-bottom:12px; padding-bottom:8px;">
         <div>
@@ -1061,7 +1325,7 @@
     </section>
 
     <!-- ==================== SLIDE 8: 3D AFTER ==================== -->
-    <section class="slide" data-title="8. 3D 互動建模（改善後）：合規人本通學路口"
+    <section class="slide" data-title="9. 3D 互動建模（改善後）：合規人本通學路口"
       data-note="現在請大家看改善後的 3D 建模！我們把所有法規設計都落實到真實空間裡：紅色抬升減速平台與外圍三向退縮行穿線清楚界定行人優先權，淑女坡學生走兩側人行道與退縮行穿線安全穿越、不橫闖馬路中央；四角外推加裝護柱讓違停車輛無法靠近路口 10 公尺內（綠色區域即為暢通的視距三角形）；上方裝設太陽能閃黃／閃紅號誌、三處全向廣角反光鏡與行穿線專用夜間 LED 投光燈！">
       <div class="s-header">
         <div>
@@ -1105,7 +1369,7 @@
     </section>
 
     <!-- ==================== SLIDE 9: 3D LIVE COMPARISON ==================== -->
-    <section class="slide" data-title="9. 3D 即時對比工作台（Before ↔ After 一鍵切換）"
+    <section class="slide" data-title="10. 3D 即時對比工作台（Before ↔ After 一鍵切換）"
       data-note="為了讓大家最直觀感受同一個視角的驚人差異，我設計了這個『即時對比工作台』：我可以停在『駕駛轉出視角』或『淑女坡行人視角』，直接按一下按鈕瞬間切換改善前與改善後，連夜晚模式也能即時對照！下方還內建一鍵截圖 PNG 與匯出 .glb 3D 模型檔，方便存檔交件。">
       <div class="s-header">
         <div>
@@ -1142,7 +1406,7 @@
     </section>
 
     <!-- ==================== SLIDE 10: PHASING & FEASIBILITY ==================== -->
-    <section class="slide" data-title="10. 分期實施計畫、台灣實證與可行性配套"
+    <section class="slide" data-title="11. 分期實施計畫、台灣實證與可行性配套"
       data-note="在實務推動上，大家可能會好奇：『抬升式路口在台灣真的行得通嗎？機車會不會摔車？居民停車怎麼辦？』事實上，高雄市已依據《市區道路及附屬工程設計規範》第 12.5.2 節，在三民區河堤社區與全市數十處無號誌路口建置減速平台，實測通過車速平均下降約 3 成！而且全寬式平頂 1:12 緩坡（實際施工高 10–12cm，3D 模型中為便於視覺辨識略有強調）對台灣機車族遠比傳統條狀減速丘友善；同時我們採『短期標線試行→長期實體工程』分期落地，把停車移至 15m 外合法停車彎。">
       <div class="s-header" style="margin-bottom:12px; padding-bottom:8px;">
         <div>
@@ -1229,7 +1493,7 @@
     </section>
 
     <!-- ==================== SLIDE 11: IMPACT & REFERENCES ==================== -->
-    <section class="slide" data-title="11. 預期效益總結與參考法源文獻"
+    <section class="slide" data-title="12. 預期效益總結與參考法源文獻"
       data-note="最後總結本次改善計畫的四大預期效益：行人過街暴露距離縮短約 35%、轉角可視距離從原本不到 4 公尺大幅提升到 15 公尺以上、車輛通過速率透過抬升平台由 45km/h 降至 30km/h 以下、夜間行穿線能見度顯著提升。真正落實『讓聯大學生與苗栗在地居民都能安心走回家』的人本街道精神。謝謝大家！">
       <div class="s-header" style="margin-bottom:12px; padding-bottom:8px;">
         <div>
@@ -1364,11 +1628,13 @@
         Object.keys(viewers).forEach(function (k) {
           if (viewers[k]) viewers[k].stop();
         });
-        if (idx === 5) { // Slide 6: Before 3D
+        var cur = slides[idx];
+        if (!cur) return;
+        if (cur.querySelector('#viewerBeforeHost')) {
           ensureViewer('before').start();
-        } else if (idx === 7) { // Slide 8: After 3D
+        } else if (cur.querySelector('#viewerAfterHost')) {
           ensureViewer('after').start();
-        } else if (idx === 8) { // Slide 9: Compare 3D
+        } else if (cur.querySelector('#viewerCompareHost')) {
           ensureViewer('compare').start();
         }
       }
