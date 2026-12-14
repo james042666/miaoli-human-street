@@ -524,14 +524,6 @@
       <span class="badge-course">人本街道期末報告</span>
       <span>苗栗市恭敬路 × 東海街口（恭敬路 192 號／聯大淑女坡口）安全改善計畫</span>
     </div>
-    <div class="topbar-right">
-      <button class="nav-btn" onclick="prevSlide()">← 上一頁</button>
-      <span class="slide-counter" id="slideCounter">1 / 12</span>
-      <button class="nav-btn" onclick="nextSlide()">下一頁 →</button>
-      <button class="nav-btn" onclick="toggleTOC()">☰ 目錄</button>
-      <button class="nav-btn" onclick="toggleNotes()">🎤 講稿 (N)</button>
-      <button class="nav-btn" onclick="toggleFullscreen()">⛶ 全螢幕 (F)</button>
-    </div>
   </header>
   <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:9%;"></div></div>
 
@@ -1646,7 +1638,8 @@
         currentIdx = idx;
         slides[currentIdx].classList.add('active');
 
-        document.getElementById('slideCounter').textContent = (currentIdx + 1) + ' / ' + slides.length;
+        var scEl = document.getElementById('slideCounter');
+        if (scEl) scEl.textContent = (currentIdx + 1) + ' / ' + slides.length;
         document.getElementById('progressFill').style.width = (((currentIdx + 1) / slides.length) * 100) + '%';
 
         // Update TOC highlight
